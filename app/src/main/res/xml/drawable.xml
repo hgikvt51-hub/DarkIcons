@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item drawable="ic_setting" />
+    <item drawable="ic_message" />
+    <item drawable="ic_phone" />
+    <item drawable="ic_camera" />
+    <item drawable="ic_browser" />
+    <item drawable="ic_telegram" />
+    <item drawable="ic_youtube" />
+    <item drawable="ic_map" />
+    <item drawable="ic_mail" />
+</resources>
