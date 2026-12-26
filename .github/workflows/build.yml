@@ -33,6 +33,7 @@ jobs:
         run: |
           curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
           python3 -c "import zipfile; zipfile.ZipFile('/tmp/gradle.zip').extractall('/tmp/gradle')"
+          chmod +x /tmp/gradle/gradle-8.7/bin/gradle
           /tmp/gradle/gradle-8.7/bin/gradle wrapper --gradle-version 8.7 --no-daemon
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleRelease
