@@ -1,24 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Appfilter for launchers that read it (Nova, Niagara, Lawnchair, Hyperion,
-  Smart Launcher, Arcticons-style packs). Standard format.
-  NOTE: an icon pack cannot restyle other apps' icons in the *stock* launcher
-  (OnePlus OxygenOS / Pixel Launcher). There the only system-wide mechanism is
-  Android 13+ "Themed icons" (monochrome) — see README. This file covers
-  third-party launchers; the app itself provides a full dark launcher screen.
--->
 <resources>
-    <!-- Dynamic fallback is handled in code; entries below are well-known apps. -->
-    <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="ic_setting" />
+    <item component="ComponentInfo{com.facebook.katana/com.facebook.katana.LoginActivity}" drawable="ic_facebook" />
+    <item component="ComponentInfo{com.instagram.android/com.instagram.android.activity.MainActivity}" drawable="ic_instagram" />
+    <item component="ComponentInfo{com.spotify.music/com.spotify.music.MainActivity}" drawable="ic_spotify" />
+    <item component="ComponentInfo{com.amazon.mShop.android.shopping/com.amazon.mShop.android.shopping.home.HomeActivity}" drawable="ic_amazon" />
+    <item component="ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}" drawable="ic_youtube" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.ui.LaunchActivity}" drawable="ic_telegram" />
+    <item component="ComponentInfo{org.telegram.messenger.web/org.telegram.ui.LaunchActivity}" drawable="ic_telegram" />
+    <item component="ComponentInfo{com.whatsapp/com.whatsapp.HomeActivity}" drawable="ic_message" />
+    <item component="ComponentInfo{com.whatsapp.w4b/com.whatsapp.HomeActivity}" drawable="ic_message" />
+    <item component="ComponentInfo{com.viber.voip/com.viber.voip.ViberMainActivity}" drawable="ic_phone" />
     <item component="ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}" drawable="ic_message" />
     <item component="ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}" drawable="ic_phone" />
     <item component="ComponentInfo{com.android.dialer/com.android.dialer.app.DialtactsActivity}" drawable="ic_phone" />
+    <item component="ComponentInfo{com.oneplus.dialer/com.oneplus.dialer.DialtactsActivity}" drawable="ic_phone" />
     <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraLauncher}" drawable="ic_camera" />
+    <item component="ComponentInfo{com.android.camera2/com.android.camera.CameraActivity}" drawable="ic_camera" />
+    <item component="ComponentInfo{com.oneplus.camera/com.oneplus.camera.CameraLauncher}" drawable="ic_camera" />
     <item component="ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}" drawable="ic_browser" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.ui.LaunchActivity}" drawable="ic_telegram" />
-    <item component="ComponentInfo{com.whatsapp/com.whatsapp.HomeActivity}" drawable="ic_message" />
-    <item component="ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}" drawable="ic_youtube" />
-    <item component="ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}" drawable="ic_map" />
+    <item component="ComponentInfo{org.mozilla.firefox/org.mozilla.firefox.App}" drawable="ic_browser" />
+    <item component="ComponentInfo{com.microsoft.emmx/com.microsoft.emmx.MainActivity}" drawable="ic_browser" />
     <item component="ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivity}" drawable="ic_mail" />
-    <item component="ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}" drawable="ic_camera" />
+    <item component="ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}" drawable="ic_gallery" />
+    <item component="ComponentInfo{com.oneplus.gallery/com.oneplus.gallery.GalleryActivity}" drawable="ic_gallery" />
+    <item component="ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}" drawable="ic_map" />
+    <item component="ComponentInfo{com.yandex.maps/ru.yandex.yandexmaps.ui.main.MainActivity}" drawable="ic_map" />
+    <item component="ComponentInfo{com.google.android.apps.translate/com.google.android.apps.translate.achievements.AchievementsActivity}" drawable="ic_generic" />
+    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.editors.docs.mainactivity.DocsActivity}" drawable="ic_file" />
+    <item component="ComponentInfo{com.google.android.apps.sheets/com.google.android.apps.sheets.mainactivity.MainActivity}" drawable="ic_file" />
+    <item component="ComponentInfo{com.google.android.apps.slides/com.google.android.apps.slides.mainactivity.MainActivity}" drawable="ic_file" />
+    <item component="ComponentInfo{com.google.android.calendar/com.google.android.calendar.homepage.AllInOneActivity}" drawable="ic_clock" />
+    <item component="ComponentInfo{com.android.calendar/com.android.calendar.homepage.AllInOneActivity}" drawable="ic_clock" />
+    <item component="ComponentInfo{com.oneplus.calculator/com.oneplus.calculator.Calculator}" drawable="ic_calculator" />
+    <item component="ComponentInfo{com.google.android.calculator/com.android.calculator2.Calculator}" drawable="ic_calculator" />
+    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClock}" drawable="ic_clock" />
+    <item component="ComponentInfo{com.oneplus.weather/com.oneplus.weather.ui.WeatherMainActivity}" drawable="ic_weather" />
+    <item component="ComponentInfo{com.google.android.apps.weather/com.google.android.apps.weather.ui.activity.MainActivity}" drawable="ic_weather" />
+    <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="ic_setting" />
+    <item component="ComponentInfo{com.oplus.settings/com.oplus.settings.Settings}" drawable="ic_setting" />
+    <item component="ComponentInfo{com.google.android.apps.playstore/com.google.android.apps.playstore.app.main.MainActivity}" drawable="ic_store" />
+    <item component="ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}" drawable="ic_store" />
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.FileManagerActivity}" drawable="ic_file" />
+    <item component="ComponentInfo{com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity}" drawable="ic_file" />
+    <item component="ComponentInfo{com.google.android.apps.youtube.creator/com.google.android.apps.youtube.creator.activity.MainActivity}" drawable="ic_video" />
+    <item component="ComponentInfo{com.google.android.apps.tachyon/com.google.android.apps.tachyon.HomeActivity}" drawable="ic_video" />
+    <item component="ComponentInfo{com.ss.android.ugc.trill/com.ss.android.ugc.aweme.splash.SplashActivity}" drawable="ic_video" />
+    <item component="ComponentInfo{com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity}" drawable="ic_video" />
+    <item component="ComponentInfo{com.google.android.apps.plus/com.google.android.apps.plus.android.activities.ShareActivity}" drawable="ic_generic" />
+    <item component="ComponentInfo{com.twitter.android/com.twitter.android.MainActivity}" drawable="ic_generic" />
+    <item component="ComponentInfo{ru.yandex.yandexmaps/ru.yandex.yandexmaps.ui.main.MainActivity}" drawable="ic_map" />
+    <item component="ComponentInfo{com.tinkoff/com.tinkoff.feature.main.MainActivity}" drawable="ic_bank" />
+    <item component="ComponentInfo{ru.sberbankmobile/ru.sberbankmobile.SplashScreenActivity}" drawable="ic_bank" />
+    <item component="ComponentInfo{com.onigo/com.onigo.ui.SplashActivity}" drawable="ic_taxi" />
+    <item component="ComponentInfo{com.ubercab/com.ubercab.client.home.HomeActivity}" drawable="ic_taxi" />
+    <item component="ComponentInfo{ru.yandex.taxi/ru.yandex.taxi.ui.activity.main.SplashActivity}" drawable="ic_taxi" />
+    <item component="ComponentInfo{com.ozon.app.android/com.ozon.app.android.ui.screens.main.MainActivity}" drawable="ic_shopping" />
+    <item component="ComponentInfo{ru.ozon.app.android/ru.ozon.app.android.ui.main.MainActivity}" drawable="ic_shopping" />
+    <item component="ComponentInfo{com.wildberries/com.wildberries.wb.ui.root.MainActivity}" drawable="ic_shopping" />
+    <item component="ComponentInfo{com.aliexpress/com.aliexpress.ui.activity.SplashActivity}" drawable="ic_shopping" />
 </resources>
