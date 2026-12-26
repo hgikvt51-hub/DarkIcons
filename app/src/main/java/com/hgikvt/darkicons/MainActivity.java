@@ -88,8 +88,8 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Все приложения телефона — в чёрно-белом монохроме. "
-                + "Новое приложение появится здесь автоматически.");
+        subtitle.setText("Приложения телефона — в оттенках серого. "
+                + "Новые приложения появляются после возвращения сюда.");
         subtitle.setTextColor(Color.parseColor("#B8B8BE"));
         subtitle.setTextSize(13);
         subtitle.setPadding(0, dp(4), 0, dp(10));
@@ -142,7 +142,7 @@ public class MainActivity extends Activity {
                 + "1) Настройки → Обои и стиль (или «Персонализация») → Значки → "
                 + "выбрать «Монохромные / Тематические» и тёмный оттенок.\n"
                 + "2) Или поставить этот экран главным: кнопка выше → DarkIcons.\n"
-                + "3) Для Nova / Niagara / Lawnchair: в лаунчере выбрать пакет иконок DarkIcons.");
+                + "Внутри других приложений и в стандартном лаунчере иконки не меняются.");
         foot.setTextColor(Color.parseColor("#9A9AA2"));
         foot.setTextSize(12);
         foot.setPadding(0, dp(6), 0, dp(10));
@@ -182,7 +182,11 @@ public class MainActivity extends Activity {
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        loadAppsAsync();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (adapter != null) loadAppsAsync();
     }
 
     private Button makeButton(String text) {
@@ -221,7 +225,10 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             // Запасной путь: роль домашнего приложения (Android 10+)
             try {
-                Intent i = new Intent(android.app.role.RoleManager.ACTION_REQUEST_ROLE_HOME);
+                if (android.os.Build.VERSION.SDK_INT < 29) throw new Exception("No role manager");
+                android.app.role.RoleManager manager = (android.app.role.RoleManager) getSystemService(ROLE_SERVICE);
+                if (manager == null || !manager.isRoleAvailable(android.app.role.RoleManager.ROLE_HOME)) throw new Exception("No home role");
+                Intent i = manager.createRequestRoleIntent(android.app.role.RoleManager.ROLE_HOME);
                 startActivityForResult(i, 42);
             } catch (Exception ex) {
                 Toast.makeText(this, "Откройте: Настройки → Приложения → Приложения по умолчанию → Главный экран", Toast.LENGTH_LONG).show();
@@ -268,35 +275,22 @@ public class MainActivity extends Activity {
     private Drawable monochrome(Drawable original) {
         if (original == null) return new ColorDrawable(Color.parseColor("#1A1A1C"));
         try {
-            Drawable src = original;
-            if (original instanceof AdaptiveIconDrawable) {
-                Drawable fg = ((AdaptiveIconDrawable) original).getForeground();
-                if (fg != null) src = fg;
-            }
             int size = dp(56);
             android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(bmp);
-
-            // Тёмный фон-круг
             Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             bgPaint.setColor(Color.parseColor("#111113"));
             canvas.drawCircle(size / 2f, size / 2f, size / 2f, bgPaint);
-
-            // Силуэт: рисуем копию иконки, затем «вырезаем» её белым по альфе
-            android.graphics.Bitmap sil = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
-            Canvas sc = new Canvas(sil);
-            int pad = dp(10);
-            src.setBounds(pad, pad, size - pad, size - pad);
-            src.draw(sc);
-
-            // Берём альфа-канал исходника как маску, заливаем белым
-            Paint white = new Paint(Paint.ANTI_ALIAS_FLAG);
-            white.setColor(Color.WHITE);
-            white.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.SRC_IN));
-            // SRC_IN применим только к тому же канвасу — рисуем поверх силуэта
-            sc.drawRect(0, 0, size, size, white);
-
-            canvas.drawBitmap(sil, 0, 0, null);
+            android.graphics.Bitmap layer = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas image = new Canvas(layer);
+            int pad = dp(5);
+            original.setBounds(pad, pad, size - pad, size - pad);
+            original.draw(image);
+            android.graphics.ColorMatrix grayscale = new android.graphics.ColorMatrix();
+            grayscale.setSaturation(0);
+            Paint grayPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            grayPaint.setColorFilter(new android.graphics.ColorMatrixColorFilter(grayscale));
+            canvas.drawBitmap(layer, 0, 0, grayPaint);
             return new BitmapDrawable(getResources(), bmp);
         } catch (Exception e) {
             return original;
