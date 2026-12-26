@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.parseColor("#050506"));
+        root.setBackgroundColor(Color.parseColor("#000000"));
         int pad = dp(16);
         root.setPadding(pad, dp(20), pad, dp(8));
 
@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Приложения телефона — в оттенках серого. "
+        subtitle.setText("Приложения телефона — в очень тёмно-сером монохроме. "
                 + "Новые приложения появляются после возвращения сюда.");
         subtitle.setTextColor(Color.parseColor("#B8B8BE"));
         subtitle.setTextSize(13);
@@ -279,15 +279,21 @@ public class MainActivity extends Activity {
             android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(bmp);
             Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            bgPaint.setColor(Color.parseColor("#111113"));
+            bgPaint.setColor(Color.parseColor("#000000"));
             canvas.drawCircle(size / 2f, size / 2f, size / 2f, bgPaint);
             android.graphics.Bitmap layer = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
             Canvas image = new Canvas(layer);
             int pad = dp(5);
             original.setBounds(pad, pad, size - pad, size - pad);
             original.draw(image);
-            android.graphics.ColorMatrix grayscale = new android.graphics.ColorMatrix();
-            grayscale.setSaturation(0);
+            // Very dark icons: grayscale compressed into a dark range
+            // (about #1C1C1C .. #757575) so shapes stay readable on black.
+            android.graphics.ColorMatrix grayscale = new android.graphics.ColorMatrix(new float[] {
+                    0.105f, 0.205f, 0.040f, 0f, 28f,
+                    0.105f, 0.205f, 0.040f, 0f, 28f,
+                    0.105f, 0.205f, 0.040f, 0f, 28f,
+                    0f, 0f, 0f, 1f, 0f
+            });
             Paint grayPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
             grayPaint.setColorFilter(new android.graphics.ColorMatrixColorFilter(grayscale));
             canvas.drawBitmap(layer, 0, 0, grayPaint);
