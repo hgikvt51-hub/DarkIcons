@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark monochrome line icon: ic_telegram. White on transparent; tinted white in themed mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M88,18 L20,52 l20,8 8,24 12,-16 18,12 z"/>
+</vector>
