@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#050506</item>
+        <item name="android:statusBarColor">#050506</item>
+        <item name="android:navigationBarColor">#050506</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <!-- Monochrome themed icons: applied by the system when the user enables
+         "Themed icons" in wallpaper/icon settings (Android 13+). -->
+    <style name="MonoWhite" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#FFFFFF</item>
+    </style>
+</resources>
