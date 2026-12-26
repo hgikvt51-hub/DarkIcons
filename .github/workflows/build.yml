@@ -31,14 +31,10 @@ jobs:
 
       - name: Build release APK (debug-signed, installable)
         run: |
-          chmod +x gradlew || true
-          if [ ! -f gradlew ]; then
-            echo "gradlew missing - downloading wrapper"
-            curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
-            python3 -c "import zipfile; zipfile.ZipFile('/tmp/gradle.zip').extractall('/tmp/gradle')"
-            ls /tmp/gradle
-            /tmp/gradle/gradle-8.7/bin/gradle wrapper --gradle-version 8.7 --no-daemon
-          fi
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/gradle.zip').extractall('/tmp/gradle')"
+          /tmp/gradle/gradle-8.7/bin/gradle wrapper --gradle-version 8.7 --no-daemon
+          chmod +x gradlew
           ./gradlew --no-daemon :app:assembleRelease
 
       - name: Stage APK
