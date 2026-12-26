@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark monochrome line icon: ic_message. White on transparent; tinted white in themed mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M24,22 h60 a8,8 0 0,1 8,8 v32 a8,8 0 0,1 -8,8 h-34 l-14,14 v-14 h-12 a8,8 0 0,1 -8,-8 v-32 a8,8 0 0,1 8,-8 z"/>
+</vector>
